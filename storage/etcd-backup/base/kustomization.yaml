@@ -6,4 +6,4 @@ resources:
 configMapGenerator:
   - name: etcd-backup-script
     files:
-      - backup.sh
+      - backup.py

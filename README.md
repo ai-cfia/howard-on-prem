@@ -123,6 +123,13 @@ graph TB
 | **CloudNativePG** | PostgreSQL operator | HA clusters with auto-backup |
 | **MinIO** | S3-compatible storage | Distributed mode |
 | **Velero** | Backup & DR | Cluster-level backups |
+| **etcd snapshot CronJob** | Control-plane backup | Official `etcdctl` creates and checks the snapshot; an offline `uv` script publishes it to the Ceph backup PVC and applies retention |
+
+For the [etcd snapshot CronJob](storage/etcd-backup/base/cron.yaml), mirror or
+preload both container images on the control-plane node before syncing in an
+air-gapped cluster. The node needs enough ephemeral storage for one snapshot
+before it is copied to Ceph. After syncing, run and verify a one-off Job from
+the CronJob. Keep a separately verified snapshot copy outside the cluster.
 
 ### Observability Stack
 

@@ -16,24 +16,50 @@ spec:
               operator: "Exists"
               effect: "NoSchedule"
           hostNetwork: true
-          restartPolicy: OnFailure
-          containers:
-            - name: etcd-backup
-              image: bitnami/etcd:3.5.12
+          restartPolicy: Never
+          initContainers:
+            - name: etcd-snapshot
+              image: registry.k8s.io/etcd:3.5.15-0
+              imagePullPolicy: IfNotPresent
               securityContext:
                 runAsUser: 0
                 runAsGroup: 0
-              command: ["/bin/sh", "/scripts/backup.sh"]
+              command:
+                - /bin/sh
+                - -ec
+                - |
+                  etcdctl --endpoints=https://127.0.0.1:2379 \
+                    --cacert=/etc/etcd/pki/ca.crt \
+                    --cert=/etc/etcd/pki/server.crt \
+                    --key=/etc/etcd/pki/server.key \
+                    snapshot save /snapshot/snapshot.db
+                  etcdctl snapshot status /snapshot/snapshot.db
+              volumeMounts:
+                - name: snapshot
+                  mountPath: /snapshot
+                - name: etcd-certs
+                  mountPath: /etc/etcd/pki
+                  readOnly: true
+          containers:
+            - name: etcd-backup
+              image: ghcr.io/astral-sh/uv:0.13.14-python3.12-trixie-slim@sha256:ec365a157f39e482cbff2db6d2c1959e05ae253afcf06ee75fe9f18028b6dfc8
+              imagePullPolicy: IfNotPresent
+              securityContext:
+                runAsUser: 0
+                runAsGroup: 0
+              command: ["uv", "run", "--offline", "--no-python-downloads", "--script", "/scripts/backup.py"]
               volumeMounts:
                 - name: backup-script
                   mountPath: /scripts
                   readOnly: true
                 - name: backup-vol
                   mountPath: /backup
-                - name: etcd-certs
-                  mountPath: /etc/etcd/pki
+                - name: snapshot
+                  mountPath: /snapshot
                   readOnly: true
           volumes:
+            - name: snapshot
+              emptyDir: {}
             - name: backup-script
               configMap:
                 name: etcd-backup-script
