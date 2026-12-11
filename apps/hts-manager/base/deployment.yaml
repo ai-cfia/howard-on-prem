@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hts-manager
+spec:
+  # Keep at 0 until the existing SQLite database is in hts-manager-db.
+  replicas: 0
+  # SQLite and the in-process workers need a single writer.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: hts-manager
+  template:
+    metadata:
+      labels:
+        app: hts-manager
+    spec:
+      # Run as the node user from node:24-alpine. fsGroup makes the database
+      # volume writable for this group.
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: type
+                    operator: In
+                    values:
+                      - app-worker
+      containers:
+        - name: hts-manager
+          image: ghcr.io/cph-cpv/hts-manager:0.11.0
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 3000
+            periodSeconds: 10
+          # Tolerant so that a long copy job does not cause a restart.
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: 3000
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            failureThreshold: 5
+          # No CPU limit, so copy jobs and uploads are not throttled. Uploads
+          # keep blockSize × concurrency bytes in memory.
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              memory: 2Gi
+          env:
+            - name: HTSM_DB_PATH
+              value: /var/lib/hts-manager/htsm.db
+            - name: VT_UPLOAD_URL
+              value: https://app.virtool.ca/api/v1/uploads
+            - name: VT_UPLOAD_FILE_TYPE
+              value: reads
+            # Users connect over HTTPS, so session cookies must be Secure.
+            - name: HTSM_SECURE
+              value: "true"
+          envFrom:
+            - secretRef:
+                name: hts-manager-secrets
+          volumeMounts:
+            - name: db
+              mountPath: /var/lib/hts-manager
+            - name: raw
+              mountPath: /mnt/raw
+      volumes:
+        - name: db
+          persistentVolumeClaim:
+            claimName: hts-manager-db
+        - name: raw
+          persistentVolumeClaim:
+            claimName: hts-manager-raw
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hts-manager
+spec:
+  type: ClusterIP
+  selector:
+    app: hts-manager
+  ports:
+    - port: 3000
