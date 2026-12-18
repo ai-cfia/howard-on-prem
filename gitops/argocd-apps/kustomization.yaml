@@ -22,6 +22,7 @@ resources:
   - ../../apps/trufflehog-verif-server/
   # - ../../apps/insect-project/
   - ../../apps/insect-project-subscription-manager/
+  - ../../apps/hts-manager/
 
   # Example of deployment, ingress, pvc's, etc...
   # - ../../apps/examples/
