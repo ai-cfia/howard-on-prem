@@ -27,6 +27,7 @@ resources:
   # - ../../apps/examples/
 
   # Networking applications
+  - ../../networking/gateway-api/
   - ../../networking/cilium/
   - ../../networking/nginx/
   - ../../networking/traefik/
