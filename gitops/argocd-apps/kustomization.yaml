@@ -84,7 +84,7 @@ resources:
 #   - Retries failed syncs up to 3 times.
 #   - Uses an exponential backoff (starting at 5s, doubling each time).
 #   - Capped at a maximum wait time of 3 minutes.
-# - Excludes shared Gateway API CRDs to prevent automatic upgrades and deletion.
+# - Applies to all Application resources.
 patches:
   - patch: |-
       apiVersion: argoproj.io/v1alpha1
@@ -109,4 +109,3 @@ patches:
             maxDuration: 3m
     target:
       kind: Application
-      labelSelector: app.kubernetes.io/name!=gateway-api
