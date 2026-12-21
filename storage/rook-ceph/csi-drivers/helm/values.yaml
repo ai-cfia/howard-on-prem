@@ -1,0 +1,88 @@
+# Rook v1.21-compatible Ceph CSI driver configuration.
+# Keep driver names stable because they are referenced by existing PVs.
+operatorConfig:
+  namespace: rook-ceph
+  driverSpecDefaults:
+    imageSet:
+      name: rook-csi-operator-image-set-configmap
+    grpcTimeout: 150
+    snapshotPolicy: volumeSnapshot
+    log:
+      verbosity: 0
+      rotation:
+        enabled: false
+    controllerPlugin:
+      priorityClassName: system-cluster-critical
+      replicas: 2
+    nodePlugin:
+      priorityClassName: system-node-critical
+
+drivers:
+  rbd:
+    enabled: true
+    name: rook-ceph.rbd.csi.ceph.com
+    grpcTimeout: 150
+    snapshotPolicy: volumeSnapshot
+    log:
+      verbosity: 0
+      rotation:
+        enabled: false
+    controllerPlugin:
+      priorityClassName: system-cluster-critical
+      replicas: 2
+    nodePlugin:
+      priorityClassName: system-node-critical
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: type
+                    operator: In
+                    values:
+                      - ai-worker
+                      - app-worker
+                      - control-plane
+
+  cephfs:
+    enabled: true
+    name: rook-ceph.cephfs.csi.ceph.com
+    grpcTimeout: 150
+    snapshotPolicy: volumeSnapshot
+    cephFsClientType: kernel
+    log:
+      verbosity: 0
+      rotation:
+        enabled: false
+    controllerPlugin:
+      priorityClassName: system-cluster-critical
+      replicas: 2
+    nodePlugin:
+      priorityClassName: system-node-critical
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: type
+                    operator: In
+                    values:
+                      - ai-worker
+                      - app-worker
+                      - control-plane
+
+  nfs:
+    enabled: false
+    name: rook-ceph.nfs.csi.ceph.com
+
+  nvmeof:
+    enabled: false
+    name: rook-ceph.nvmeof.csi.ceph.com

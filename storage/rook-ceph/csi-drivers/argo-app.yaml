@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ceph-csi-drivers
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: default
+  destination:
+    namespace: rook-ceph
+    server: https://kubernetes.default.svc
+  sources:
+    - chart: ceph-csi-drivers
+      helm:
+        releaseName: ceph-csi-drivers
+        valueFiles:
+          - $values/storage/rook-ceph/csi-drivers/helm/values.yaml
+      repoURL: https://ceph.github.io/ceph-csi-operator
+      targetRevision: 1.1.1
+    - repoURL: https://github.com/ai-cfia/howard-on-prem.git
+      targetRevision: HEAD
+      ref: values
+    - repoURL: https://github.com/ai-cfia/howard-on-prem.git
+      path: storage/rook-ceph/csi-drivers/base/
+      targetRevision: HEAD
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
