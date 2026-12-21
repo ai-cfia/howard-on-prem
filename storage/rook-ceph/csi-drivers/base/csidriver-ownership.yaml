@@ -1,0 +1,17 @@
+apiVersion: storage.k8s.io/v1
+kind: CSIDriver
+metadata:
+  name: rook-ceph.rbd.csi.ceph.com
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+    csi.ceph.io/ownerref: '{"Namespace":"rook-ceph","Name":"rook-ceph.rbd.csi.ceph.com"}'
+spec: {}
+---
+apiVersion: storage.k8s.io/v1
+kind: CSIDriver
+metadata:
+  name: rook-ceph.cephfs.csi.ceph.com
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+    csi.ceph.io/ownerref: '{"Namespace":"rook-ceph","Name":"rook-ceph.cephfs.csi.ceph.com"}'
+spec: {}
