@@ -17,13 +17,10 @@ spec:
         valueFiles:
           - $values/storage/rook-ceph/csi-drivers/helm/values.yaml
       repoURL: https://ceph.github.io/ceph-csi-operator
-      targetRevision: 1.1.1
+      targetRevision: 1.1.0
     - repoURL: https://github.com/ai-cfia/howard-on-prem.git
       targetRevision: HEAD
       ref: values
-    - repoURL: https://github.com/ai-cfia/howard-on-prem.git
-      path: storage/rook-ceph/csi-drivers/base/
-      targetRevision: HEAD
   syncPolicy:
     automated:
       prune: true

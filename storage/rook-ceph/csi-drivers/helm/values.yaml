@@ -1,37 +1,89 @@
-# Rook v1.21-compatible Ceph CSI driver configuration.
+# Ceph CSI driver configuration, matching the live Driver and OperatorConfig objects.
 # Keep driver names stable because they are referenced by existing PVs.
+# Chart defaults differ from the live behaviour (grpcTimeout 30 vs 150, snapshotPolicy none,
+# log rotation enabled), so those values are set explicitly.
 operatorConfig:
   namespace: rook-ceph
   driverSpecDefaults:
+    clusterName: rook-ceph-cold-cluster
     imageSet:
       name: rook-csi-operator-image-set-configmap
     grpcTimeout: 150
     snapshotPolicy: volumeSnapshot
+    enableMetadata: false
     log:
       verbosity: 0
       rotation:
         enabled: false
     controllerPlugin:
-      priorityClassName: system-cluster-critical
+      priorityClassName: system-node-critical
       replicas: 2
     nodePlugin:
-      priorityClassName: system-node-critical
+      priorityClassName: system-cluster-critical
+      kubeletDirPath: /var/lib/kubelet
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: type
+                    operator: In
+                    values:
+                      - ai-worker
+                      - app-worker
+                      - control-plane
 
 drivers:
   rbd:
     enabled: true
     name: rook-ceph.rbd.csi.ceph.com
+    clusterName: rook-ceph-cold-cluster
+    imageSet:
+      name: rook-csi-operator-image-set-configmap
     grpcTimeout: 150
     snapshotPolicy: volumeSnapshot
+    enableMetadata: false
     log:
       verbosity: 0
       rotation:
         enabled: false
     controllerPlugin:
-      priorityClassName: system-cluster-critical
-      replicas: 2
-    nodePlugin:
       priorityClassName: system-node-critical
+      replicas: 2
+      resources:
+        liveness:
+          limits:
+            memory: 256Mi
+          requests:
+            cpu: 50m
+            memory: 128Mi
+        plugin:
+          limits:
+            memory: 1Gi
+          requests:
+            cpu: 250m
+            memory: 512Mi
+    nodePlugin:
+      priorityClassName: system-cluster-critical
+      kubeletDirPath: /var/lib/kubelet
+      updateStrategy:
+        type: RollingUpdate
+      resources:
+        liveness:
+          limits:
+            memory: 256Mi
+          requests:
+            cpu: 50m
+            memory: 128Mi
+        plugin:
+          limits:
+            memory: 1Gi
+          requests:
+            memory: 512Mi
       tolerations:
         - key: node-role.kubernetes.io/control-plane
           operator: Exists
@@ -51,18 +103,50 @@ drivers:
   cephfs:
     enabled: true
     name: rook-ceph.cephfs.csi.ceph.com
+    clusterName: rook-ceph-cold-cluster
+    imageSet:
+      name: rook-csi-operator-image-set-configmap
     grpcTimeout: 150
     snapshotPolicy: volumeSnapshot
     cephFsClientType: kernel
+    enableMetadata: false
     log:
       verbosity: 0
       rotation:
         enabled: false
     controllerPlugin:
-      priorityClassName: system-cluster-critical
-      replicas: 2
-    nodePlugin:
       priorityClassName: system-node-critical
+      replicas: 2
+      resources:
+        liveness:
+          limits:
+            memory: 256Mi
+          requests:
+            cpu: 50m
+            memory: 128Mi
+        plugin:
+          limits:
+            memory: 1Gi
+          requests:
+            cpu: 250m
+            memory: 512Mi
+    nodePlugin:
+      priorityClassName: system-cluster-critical
+      kubeletDirPath: /var/lib/kubelet
+      updateStrategy:
+        type: RollingUpdate
+      resources:
+        liveness:
+          limits:
+            memory: 256Mi
+          requests:
+            cpu: 50m
+            memory: 128Mi
+        plugin:
+          limits:
+            memory: 1Gi
+          requests:
+            memory: 512Mi
       tolerations:
         - key: node-role.kubernetes.io/control-plane
           operator: Exists
