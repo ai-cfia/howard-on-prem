@@ -10,4 +10,4 @@ spec:
   storageClassName: ceph-hot-filesystem
   resources:
     requests:
-      storage: 20Gi
+      storage: 30Gi
