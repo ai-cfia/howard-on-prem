@@ -99,14 +99,27 @@ patches:
           automated:
             selfHeal: true
             prune: true
-        syncOptions:
-          - CreateNamespace=true
+          syncOptions:
+            - CreateNamespace=true
+          retry:
+            limit: 3
+            backoff:
+              duration: 5s
+              factor: 2
+              maxDuration: 3m
         revisionHistoryLimit: 4
-        retry:
-          limit: 3
-          backoff:
-            duration: 5s
-            factor: 2
-            maxDuration: 3m
     target:
       kind: Application
+  - patch: |-
+      apiVersion: argoproj.io/v1alpha1
+      kind: Application
+      metadata:
+        name: gateway-api
+      spec:
+        syncPolicy:
+          syncOptions:
+            - CreateNamespace=true
+            - ServerSideApply=true
+    target:
+      kind: Application
+      name: gateway-api
