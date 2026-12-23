@@ -13,7 +13,7 @@ spec:
   source:
     repoURL: https://github.com/kubernetes-sigs/gateway-api.git
     # Cilium 1.20 uses 1.6.3; 1.7.1 requires CEL features unavailable on Howard.
-    targetRevision: v1.6.3
+    targetRevision: v1.7.1
     # Keep the older TLSRoute and TCPRoute versions used by existing routes.
     path: config/crd/experimental
     directory:
