@@ -35,15 +35,15 @@ spec:
         certificateRefs:
           - name: litellm-tls
             kind: Secret
-    - name: https-bridge-gptr
-      hostname: gptr-mcp.inspection.alpha.canada.ca
-      port: 443
-      protocol: HTTPS
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: bridge-gptr-tls
-            kind: Secret
+    # - name: https-bridge-gptr
+    #   hostname: gptr-mcp.inspection.alpha.canada.ca
+    #   port: 443
+    #   protocol: HTTPS
+    #   tls:
+    #     mode: Terminate
+    #     certificateRefs:
+    #       - name: bridge-gptr-tls
+    #         kind: Secret
     - name: https-docling
       hostname: docling.inspection.alpha.canada.ca
       port: 443
@@ -224,24 +224,24 @@ spec:
                 operator: In
                 values:
                   - argo-workflows
-    - name: https-librechat
-      hostname: librechat.inspection.alpha.canada.ca
-      port: 443
-      protocol: HTTPS
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: librechat-tls
-            kind: Secret
-      allowedRoutes:
-        namespaces:
-          from: Selector
-          selector:
-            matchExpressions:
-              - key: kubernetes.io/metadata.name
-                operator: In
-                values:
-                  - librechat
+    # - name: https-librechat
+    #   hostname: librechat.inspection.alpha.canada.ca
+    #   port: 443
+    #   protocol: HTTPS
+    #   tls:
+    #     mode: Terminate
+    #     certificateRefs:
+    #       - name: librechat-tls
+    #         kind: Secret
+    #   allowedRoutes:
+    #     namespaces:
+    #       from: Selector
+    #       selector:
+    #         matchExpressions:
+    #           - key: kubernetes.io/metadata.name
+    #             operator: In
+    #             values:
+    #               - librechat
     - name: https-doctr
       hostname: doctr.inspection.alpha.canada.ca
       port: 443

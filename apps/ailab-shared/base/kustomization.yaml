@@ -13,5 +13,5 @@ resources:
   - tcproute.yaml
   - seedlab-pytorch.yaml
   - plantdata-pytorch.yaml
-  - yjdev.yaml
+  # - yjdev.yaml
   - fire-pytorch.yaml

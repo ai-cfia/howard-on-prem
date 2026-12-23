@@ -41,41 +41,41 @@ alloy:
             address = "https://nachet-backend.inspection.alpha.canada.ca/health",
             module  = "http_2xx",
           },
-          {
-            name    = "finesse",
-            address = "https://finesse.inspection.alpha.canada.ca",
-            module  = "http_2xx",
-          },
-          {
-            name    = "finesse-backend",
-            address = "https://finesse-backend.inspection.alpha.canada.ca/health",
-            module  = "http_2xx",
-          },
+          // {
+          //   name    = "finesse",
+          //   address = "https://finesse.inspection.alpha.canada.ca",
+          //   module  = "http_2xx",
+          // },
+          // {
+          //   name    = "finesse-backend",
+          //   address = "https://finesse-backend.inspection.alpha.canada.ca/health",
+          //   module  = "http_2xx",
+          // },
           {
             name    = "ailab",
             address = "https://ailab.inspection.alpha.canada.ca",
             module  = "http_2xx",
           },
-          {
-            name    = "gpt-researcher-frontend",
-            address = "https://gptr.inspection.alpha.canada.ca/ping",
-            module  = "http_2xx",
-          },
-          {
-            name    = "gpt-researcher-backend",
-            address = "https://gptr-b.inspection.alpha.canada.ca",
-            module  = "http_2xx",
-          },
-          {
-            name    = "gpt-researcher-mcp",
-            address = "https://gptr-mcp.inspection.alpha.canada.ca",
-            module  = "http_2xx",
-          },
-          {
-            name    = "librechat",
-            address = "https://librechat.inspection.alpha.canada.ca",
-            module  = "http_2xx",
-          },
+          // {
+          //   name    = "gpt-researcher-frontend",
+          //   address = "https://gptr.inspection.alpha.canada.ca/ping",
+          //   module  = "http_2xx",
+          // },
+          // {
+          //   name    = "gpt-researcher-backend",
+          //   address = "https://gptr-b.inspection.alpha.canada.ca",
+          //   module  = "http_2xx",
+          // },
+          // {
+          //   name    = "gpt-researcher-mcp",
+          //   address = "https://gptr-mcp.inspection.alpha.canada.ca",
+          //   module  = "http_2xx",
+          // },
+          // {
+          //   name    = "librechat",
+          //   address = "https://librechat.inspection.alpha.canada.ca",
+          //   module  = "http_2xx",
+          // },
           {
             name    = "ami",
             address = "https://ami.inspection.alpha.canada.ca",
@@ -146,11 +146,11 @@ alloy:
             address = "https://keycloak.inspection.alpha.canada.ca",
             module  = "http_2xx",
           },
-          {
-            name    = "memos",
-            address = "https://memos.inspection.alpha.canada.ca",
-            module  = "http_2xx",
-          },
+          // {
+          //   name    = "memos",
+          //   address = "https://memos.inspection.alpha.canada.ca",
+          //   module  = "http_2xx",
+          // },
           {
             name    = "mlflow",
             address = "https://mlflow.inspection.alpha.canada.ca",

@@ -36,12 +36,12 @@ spec:
         certificateRefs:
           - name: nachet-staging-op-tls
             kind: Secret
-    - name: https-nachet-prod-op
-      hostname: nachet.inspection.alpha.canada.ca
-      port: 443
-      protocol: HTTPS
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: nachet-prod-op-tls
-            kind: Secret
+    # - name: https-nachet-prod-op
+    #   hostname: nachet.inspection.alpha.canada.ca
+    #   port: 443
+    #   protocol: HTTPS
+    #   tls:
+    #     mode: Terminate
+    #     certificateRefs:
+    #       - name: nachet-prod-op-tls
+    #         kind: Secret
