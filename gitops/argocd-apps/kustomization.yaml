@@ -123,3 +123,17 @@ patches:
     target:
       kind: Application
       name: gateway-api
+  - patch: |-
+      apiVersion: argoproj.io/v1alpha1
+      kind: Application
+      metadata:
+        name: on-prem-gh-runners
+      spec:
+        syncPolicy:
+          syncOptions:
+            - CreateNamespace=true
+            - ServerSideApply=true
+            - DisableClientSideApplyMigration=true
+    target:
+      kind: Application
+      name: on-prem-gh-runners
