@@ -93,22 +93,7 @@ Grafana alerts. It handles alert grouping, escalation policies, and on-call
 scheduling. Though optional in this deployment, it can enhance alert
 response workflows.
 
-## Kubernetes metrics and dashboard
-
-### Kubernetes Dashboard
-
-The Kubernetes Dashboard is a web-based UI that allows users to interact with
-Kubernetes objects visually. While it is not part of the LGTM stack, it
-complements it by offering a high-level overview of cluster resources
-and events.
-
-Use cases include:
-
-- Browsing workloads, services, and volumes
-- Viewing pod logs and events
-- Manually applying YAML manifests
-
----
+## Kubernetes metrics
 
 ### metrics-server
 

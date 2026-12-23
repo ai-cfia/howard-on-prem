@@ -62,7 +62,6 @@ resources:
   # - ../../storage/harbor/
 
   # Monitoring applications
-  # - ../../monitoring/k8s-dashboard/
   - ../../monitoring/grafana-lgtm/
   - ../../monitoring/grafana-alloy/
   - ../../monitoring/metrics/
