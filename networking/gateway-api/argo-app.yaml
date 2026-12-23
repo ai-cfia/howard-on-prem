@@ -12,11 +12,14 @@ spec:
     server: https://kubernetes.default.svc
   source:
     repoURL: https://github.com/kubernetes-sigs/gateway-api.git
-    targetRevision: v1.7.1
+    # Cilium 1.20 uses 1.6.3; 1.7.1 requires CEL features unavailable on Howard.
+    targetRevision: v1.6.3
     # Keep the older TLSRoute and TCPRoute versions used by existing routes.
     path: config/crd/experimental
     directory:
       include: 'gateway.networking.k8s.io_*.yaml'
+      # Cilium requires the CRDs, but not the optional admission policies.
+      exclude: 'gateway.networking.k8s.io_vap_*.yaml'
   syncPolicy:
     syncOptions:
       - ServerSideApply=true
