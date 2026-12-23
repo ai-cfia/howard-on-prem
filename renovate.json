@@ -5,12 +5,12 @@
   "enabledManagers": ["argocd"],
   "argocd": {
     "managerFilePatterns": [
-      "/^gitops/.*\.ya?ml$/",
-      "/^mlops/.*\.ya?ml$/",
-      "/^monitoring/.*\.ya?ml$/",
-      "/^networking/.*\.ya?ml$/",
-      "/^security/.*\.ya?ml$/",
-      "/^storage/.*\.ya?ml$/"
+      "/^gitops/.*\\.ya?ml$/",
+      "/^mlops/.*\\.ya?ml$/",
+      "/^monitoring/.*\\.ya?ml$/",
+      "/^networking/.*\\.ya?ml$/",
+      "/^security/.*\\.ya?ml$/",
+      "/^storage/.*\\.ya?ml$/"
     ]
   },
   "separateMinorPatch": false,
