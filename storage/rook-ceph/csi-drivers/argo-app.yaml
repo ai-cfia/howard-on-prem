@@ -17,7 +17,7 @@ spec:
         valueFiles:
           - $values/storage/rook-ceph/csi-drivers/helm/values.yaml
       repoURL: https://ceph.github.io/ceph-csi-operator
-      targetRevision: 1.1.0
+      targetRevision: 1.1.2
     - repoURL: https://github.com/ai-cfia/howard-on-prem.git
       targetRevision: HEAD
       ref: values
