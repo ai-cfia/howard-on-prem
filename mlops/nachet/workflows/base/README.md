@@ -99,6 +99,28 @@ Prepare the draft using the publisher connection. Submit
 `nachet-dataset-release` with that draft's name and version and
 `container=nachet-seed-image-dataset`.
 
+### Retry a failed node
+
+Argo's **Retry Node** action deletes the failed node's pod before re-executing
+the node and downstream nodes. The SSO `argo-workflows-admin` Role grants
+pod deletion in `argo-workflows`; the regular-user Role remains read-only
+for pods.
+
+If retry reports that `argo-workflows-admin` cannot delete pods, sync the
+`argo-workflows` Argo CD application after the RBAC change is merged.
+Check the effective permission with a cluster identity allowed to impersonate
+this service account:
+
+```sh
+kubectl auth can-i delete pods \
+  --as=system:serviceaccount:argo-workflows:argo-workflows-admin \
+  -n argo-workflows
+```
+
+The result should be `yes`. Then retry the failed node in the Argo UI.
+This permission fixes the retry authorization failure, not the original
+failure of the publish node.
+
 ## Train on a reviewed dataset release
 
 Create a dedicated entry at `nachet/mlops/training/dataset-release` in the
