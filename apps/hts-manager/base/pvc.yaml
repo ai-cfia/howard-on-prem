@@ -1,0 +1,57 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hts-manager-db
+  annotations:
+    # Argo CD must not delete the database claim on prune or app deletion.
+    argocd.argoproj.io/sync-options: Delete=false,Prune=false
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: ceph-hot-block-retain
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hts-manager-raw
+  annotations:
+    pv.kubernetes.io/provisioned-by: smb.csi.k8s.io
+spec:
+  capacity:
+    storage: 10Ti
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  mountOptions:
+    # Give the share to the node user that hts-manager runs as.
+    - uid=1000
+    - gid=1000
+    - dir_mode=0755
+    - file_mode=0644
+    - vers=3.0
+  csi:
+    driver: smb.csi.k8s.io
+    # Format: {server}#{sub-dir}#{share}. Must be unique in the cluster.
+    volumeHandle: 10.140.79.101#hts-manager#raw
+    volumeAttributes:
+      source: //10.140.79.101/raw
+    nodeStageSecretRef:
+      name: hts-manager-smb
+      namespace: hts-manager
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hts-manager-raw
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  volumeName: hts-manager-raw
+  resources:
+    requests:
+      storage: 10Ti
